@@ -109,5 +109,5 @@ print(tabulate(all_avg_percentiles_data, headers=percentile_headers,
 plt.grid(True)
 plt.autoscale()
 plt.tight_layout()
-fig.savefig(f"./law_of_large_numbers_{number_of_jobs}.png", bbox_inches="tight")
+fig.savefig(f"./images/law_of_large_numbers_{number_of_jobs}.png", bbox_inches="tight")
 plt.show()
