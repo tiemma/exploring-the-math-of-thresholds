@@ -34,13 +34,13 @@ plt.autoscale()
 plt.tight_layout()
 
 # Plot the actual data
-ax.plot(xdata, ydata, label="Normal");
+ax.plot(xdata, ydata, label="Normal")
 
 # Graph plot without the fit
 ax.set_ylabel("User Sales (in millions)")
 ax.set_xlabel("Hour")
 ax.set_title('Curve Fitting')
-fig.savefig(f"./curve_fitting_without_fit.png", bbox_inches="tight")
+fig.savefig(f"./images/curve_fitting_without_fit.png", bbox_inches="tight")
 
 # The actual curve fitting happens here
 optimizedParameters, pcov = opt.curve_fit(func, xdata, ydata)
@@ -52,9 +52,9 @@ ax.plot(xdata, best_fit_data,
         label=f"Fit, std_dev: {np.std(ydata - best_fit_data)}, fit_percent: {goodness_of_fit(ydata, best_fit_data)}")
 ax.legend(loc='lower left', prop={'size': 7}, borderpad=0.5, labelspacing=0)
 if np.std(ydata - best_fit_data) > 1:
-    fig.savefig(f"./curve_fitting_with_unfit.png", bbox_inches="tight")
+    fig.savefig(f"./images/curve_fitting_with_unfit.png", bbox_inches="tight")
 else:
-    fig.savefig(f"./curve_fitting_with_fit.png", bbox_inches="tight")
+    fig.savefig(f"./images/curve_fitting_with_fit.png", bbox_inches="tight")
 
 # Graph plot with the difference in the values
 ax2 = ax.twinx()
@@ -62,4 +62,4 @@ ax2.plot(xdata, np.abs(ydata - best_fit_data), label="Difference", fillstyle="le
 ax2.legend(loc='lower right', prop={'size': 7}, borderpad=0.5, labelspacing=0)
 ax2.set_ylabel("Normal - Fit")
 ax2.axhline(y=2.0, label=f"Difference threshold", linestyle="--")
-fig.savefig(f"./curve_fitting_with_fit_difference.png", bbox_inches="tight")
+fig.savefig(f"./images/curve_fitting_with_fit_difference.png", bbox_inches="tight")
